@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docflow-desk"
+version = "1.0.0"
+description = "Organizador seguro de pastas do usuário para Windows e Linux (Downloads, Área de Trabalho, Documentos)."
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+windows = ["psutil>=5.9"]   # só necessário para o recurso opcional "renomear projetos" no Windows
+dev = ["pytest>=8"]
+
+[project.scripts]
+docflow-desk = "docflow_desk.cli:main"
+
+[tool.setuptools]
+packages = ["docflow_desk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

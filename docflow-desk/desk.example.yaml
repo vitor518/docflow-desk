@@ -1,0 +1,43 @@
+# DocFlow Desk — exemplo de configuração
+# Onde colocar:
+#   Windows: %APPDATA%\DocFlowDesk\desk.yaml          (usuário)
+#            %ProgramData%\DocFlowDesk\desk.yaml      (política da empresa / TI)
+#   Linux:   ~/.config/docflow-desk/desk.yaml         (usuário)
+#            /etc/docflow-desk/desk.yaml              (política da empresa / TI)
+# Tudo é opcional: sem arquivo, valem os padrões (que só SIMULAM).
+
+mode: simulate          # simulate = só mostra o plano | auto = organiza sozinho a cada interval_minutes
+interval_minutes: 10
+min_age_minutes: 10     # ignora arquivos mexidos há menos que isso (downloads em andamento)
+
+# Tudo vai para dentro desta pasta (criada se não existir). Se suas pastas ficam no OneDrive,
+# prefira um destino também dentro do OneDrive para os arquivos continuarem sincronizados.
+base_dir: "~/Organizado"
+
+# Só ARQUIVOS SOLTOS no primeiro nível são organizados; subpastas nunca são tocadas.
+# @downloads, @desktop e @documents seguem o idioma e o local reais do seu sistema.
+watch:
+  - "@downloads"
+  - "@desktop"
+  - "@documents"
+
+check_open_files: true  # não mexe em arquivo que algum programa esteja usando
+rename_projects: false # true = pode renomear pastas de projeto soltas (no Windows exige: pip install psutil)
+unknown: leave          # tipos sem regra: "leave" deixa onde estão
+
+# Opcional: pasta de entrada do DocFlow (ex.: compartilhamento de rede). Regras com dest "@docflow"
+# mandam os PDFs para lá; sem ela, vão para a pasta local de PDFs.
+# docflow_input: '\\servidor\docflow\Input_Scanner'
+
+ignore:
+  - "*.wallet"
+
+# Suas regras vêm ANTES das padrão (a primeira que casar vence).
+# extra_rules:
+#   - {name: Notas fiscais, extensions: [pdf, xml], match_name: "nota fiscal|nfe", dest: "Financeiro/{year}"}
+#   - {name: PDFs de trabalho, extensions: [pdf], dest: "@docflow"}
+
+# Política da empresa (só vale no arquivo de TI): o usuário NÃO consegue sobrescrever.
+# enforce:
+#   mode: simulate
+#   rename_projects: false
