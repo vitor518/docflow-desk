@@ -68,3 +68,15 @@ Se Downloads/Documentos estão no OneDrive e o destino (`base_dir`) fica fora de
 ```bash
 pip install -e ".[dev]" && pytest
 ```
+
+## Estado e plataformas
+
+O DocFlow Desk é um organizador de pastas com simulação por padrão, diário de
+operações e desfazer. Ele é um produto separado do DocFlow de documentos.
+
+Linux é a plataforma verificada, com 85 testes automatizados aprovados. O
+suporte a Windows está implementado, mas ainda não validado: o CI em
+`windows-latest` falhou em 20/12/2026 e a correção aguarda acesso a uma
+máquina Windows para reprodução e teste manual.
+
+O backlog detalhado fica em `docs/AUDITORIA_E_BACKLOG.md`.
