@@ -90,6 +90,13 @@ def cli_env(tmp_path, monkeypatch):
     t = time.time() - 3600
     os.utime(f, (t, t))
     monkeypatch.setattr(Platform, "home", lambda self: home)
+    # No Windows, known_dir consulta as pastas reais do usuário (SHGetKnownFolderPath);
+    # sem este monkeypatch a CLI varreria o Downloads real em vez do tmp_path.
+    known = {"DOWNLOAD": home / "Downloads", "DESKTOP": home / "Desktop",
+             "DOCUMENTS": home / "Documents"}
+    for folder in known.values():
+        folder.mkdir(exist_ok=True)
+    monkeypatch.setattr(Platform, "known_dir", lambda self, kind, home_arg: known[kind])
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "cfg"))
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "state"))
